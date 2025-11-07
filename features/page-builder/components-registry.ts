@@ -16,3 +16,4 @@ export const componentsRegistry = {
   text: TextBlock as React.FC<TextBlockProps>,
   image: ImageBlock as React.FC<ImageBlockProps>,
 };
+export type ComponentType = keyof typeof componentsRegistry;

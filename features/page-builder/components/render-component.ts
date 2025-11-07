@@ -1,14 +1,13 @@
-// src/lib/render-component.ts
 import React from "react";
-import { componentsRegistry } from "../components-registry";
+import { componentsRegistry, ComponentType } from "../components-registry";
 
 type Block = {
-  type: keyof typeof componentsRegistry;
+  type: ComponentType | string;
   props: Record<string, unknown>;
 };
 
 export function renderComponent(block: Block) {
-  const Component = componentsRegistry[block.type];
+  const Component = componentsRegistry[block.type as ComponentType];
 
   if (!Component) return null;
 

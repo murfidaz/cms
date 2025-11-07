@@ -1,13 +1,13 @@
 import PageNotFound from "@/features/page-builder/components/page-not-found";
 import { renderComponent } from "@/features/page-builder/components/render-component";
-import { pagesData } from "@/features/page-builder/data/pages-data";
+import { PagesService } from "@/features/page-builder/services/pages-service";
 
 export default async function DynamicPage(props: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await props.params;
-
-  const page = pagesData[slug as keyof typeof pagesData];
+  const service = new PagesService();
+  const page = await service.getPage(slug);
 
   if (!page) {
     return <PageNotFound />;
