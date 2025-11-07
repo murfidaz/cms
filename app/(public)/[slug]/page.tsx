@@ -1,3 +1,4 @@
+import PageNotFound from "@/features/page-builder/components/page-not-found";
 import { renderComponent } from "@/features/page-builder/components/render-component";
 import { pagesData } from "@/features/page-builder/data/pages-data";
 
@@ -9,7 +10,7 @@ export default async function DynamicPage(props: {
   const page = pagesData[slug as keyof typeof pagesData];
 
   if (!page) {
-    return <div className="p-8 text-center text-red-500">Page not found</div>;
+    return <PageNotFound />;
   }
 
   return (
